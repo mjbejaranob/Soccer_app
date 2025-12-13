@@ -1,0 +1,7 @@
+tunnel: <TUNNEL-UUID>
+credentials-file: /home/youruser/.cloudflared/<TUNNEL-UUID>.json
+
+ingress:
+  - hostname: app.example.com
+    service: http://localhost:8080   # where your nginx/frontend listens inside the server
+  - service: http_status:404
