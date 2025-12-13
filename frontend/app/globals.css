@@ -1,7 +1,165 @@
+/* frontend/app/globals.css
+   Global styles for Soccer Assess frontend
+   - Tailwind base/components/utilities are included
+   - Mobile-first, high-contrast, large touch targets for outdoor use
+*/
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Basic page layout */
 html, body, #__next {
   height: 100%;
+  background-color: #ffffff;
+  color: #0f172a; /* slate-900 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* App container */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* High-contrast utility classes (complement Tailwind) */
+.text-contrast {
+  color: #0b1220; /* very dark */
+}
+.bg-contrast {
+  background-color: #ffffff;
+}
+
+/* Large touch targets for mobile-first UX */
+.btn-touch {
+  padding: 0.75rem 1rem; /* 12px 16px */
+  border-radius: 0.5rem;
+  font-weight: 600;
+  -webkit-tap-highlight-color: rgba(0,0,0,0.08);
+}
+
+/* Assessment buttons (large, easy to tap) */
+.assess-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.assess-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  font-size: 1rem;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.assess-btn:active {
+  transform: translateY(1px);
+}
+
+/* Color tokens for assessment values */
+.assess-1 { background-color: #f8fafc; color: #0f172a; } /* very light */
+.assess-2 { background-color: #fee2e2; color: #7f1d1d; } /* light red */
+.assess-3 { background-color: #fde68a; color: #92400e; } /* amber */
+.assess-4 { background-color: #bbf7d0; color: #065f46; } /* green */
+.assess-5 { background-color: #bfdbfe; color: #1e3a8a; } /* blue */
+
+/* Form and input defaults */
+input[type="text"], input[type="password"], input[type="email"], textarea, select {
+  border: 1px solid rgba(15,23,42,0.08);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  width: 100%;
+  background: #fff;
+  color: #0f172a;
+  outline: none;
+}
+input:focus, textarea:focus, select:focus {
+  box-shadow: 0 0 0 4px rgba(59,130,246,0.12);
+  border-color: rgba(59,130,246,0.9);
+}
+
+/* Card */
+.card {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.06);
+  padding: 1rem;
+}
+
+/* Table responsive */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Small text helpers */
+.muted {
+  color: #6b7280; /* gray-500 */
+  font-size: 0.875rem;
+}
+
+/* Alerts */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+.alert-yellow { background: #fffbeb; color: #92400e; border: 1px solid rgba(245,158,11,0.12); }
+.alert-red { background: #fff1f2; color: #991b1b; border: 1px solid rgba(239,68,68,0.12); }
+.alert-green { background: #ecfdf5; color: #065f46; border: 1px solid rgba(16,185,129,0.08); }
+
+/* Radar/Line chart container */
+.chart-card {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+}
+
+/* Mobile nav spacing fix (space for fixed bottom nav) */
+.page-with-mobile-nav {
+  padding-bottom: 5.25rem; /* leave room for MobileNav */
+}
+
+/* Accessibility: focus ring for keyboard users */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  box-shadow: 0 0 0 4px rgba(59,130,246,0.18);
+  border-radius: 0.375rem;
+}
+
+/* Utility: visually hidden (for screen readers) */
+.sr-only {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
+/* Responsive tweaks */
+@media (min-width: 640px) {
+  .assess-grid { gap: 0.75rem; }
+  .assess-btn { height: 3.25rem; font-size: 1.05rem; }
+}
+
+@media (min-width: 1024px) {
+  .card { padding: 1.25rem; }
+  .chart-card { padding: 1rem; }
+}
+
+/* Print styles for PDF reports */
+@media print {
+  body { background: #fff; color: #000; }
+  .no-print { display: none !important; }
+  .card { box-shadow: none; border: none; }
 }
